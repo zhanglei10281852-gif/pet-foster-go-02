@@ -25,14 +25,6 @@ type User struct {
 	UpdatedAt time.Time `json:"updateTime"`
 }
 
-func (u User) SessionExpiresAt(ttl time.Duration) time.Time {
-	anchor := u.UpdatedAt
-	if anchor.IsZero() {
-		anchor = u.CreatedAt
-	}
-	return anchor.UTC().Add(ttl)
-}
-
 type Pet struct {
 	ID                  int64     `json:"petId"`
 	Name                string    `json:"petName"`

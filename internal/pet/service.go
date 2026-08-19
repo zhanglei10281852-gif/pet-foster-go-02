@@ -64,7 +64,7 @@ func (s *Service) Login(ctx context.Context, username, password string) (string,
 	if err != nil {
 		return "", User{}, time.Time{}, fmt.Errorf("create session token: %w", err)
 	}
-	expires := user.SessionExpiresAt(24 * time.Hour)
+	expires := s.now().UTC().Add(24 * time.Hour)
 	if _, err := s.store.db.ExecContext(ctx, `INSERT INTO pet_sessions(session_id,user_id,token_hash,expires_at,create_time) VALUES(?,?,?,?,?)`, token, id, tokenHash(token), formatStoredTime(expires), formatStoredTime(s.now())); err != nil {
 		return "", User{}, time.Time{}, fmt.Errorf("create session: %w", err)
 	}
